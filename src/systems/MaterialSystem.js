@@ -2,51 +2,109 @@ class MaterialSystem {
     constructor(dados) {
         this.componente = dados.a;
         this.device = dados.b;
+        this.quantidade = dados.c;
+        this.situacao = dados.d;
+        this.ID = dados.e
 
         //device representa o dispositivo que o elemento conserta
     }
 
     consulta(order) {
-        if (ID[valor].a + ID[valor].b == order) {
-            alert("O dispositivo é compatível!")
-        } else {
+
+        if (this.situacao == "Inexistente") {
+            alert("Dispositivo não é comercializado em nossa loja")
+        }
+
+        else if (this.componente + this.device == order && this.situacao == "Existente" && this.quantidade > 0) {
+            alert("O dispositivo é compatível")
+        }
+
+        else if (this.quantidade == 0 && this.componente + this.device !== order) {
+            alert("Não correspondente ao pedido e " + this.device + " em falta")
+        }
+
+        else if (this.quantidade == 0) {
+            alert("Peça " + this.quantidade + " em falta, não é possível fazer o reparo")
+        }
+
+        else {
             alert("Dispositivo não compatível")
         }
+
     }
+    //consulta todos os materiais
+    consultaEstoque() {
+        ID.forEach((material) => {
+            console.log(material.componente);
+        });
+    }
+
+    consultaID(ide) {
+    elementos.forEach((material) => {
+        if (material.ID == ide) {
+            console.log(material.componente);
+        }
+    });
 }
+}
+
+
 //Compatibilidade de cada um
+//inexistente indica que o elemento não existe na loja
+//c indica estoque do b
 let cobre = new MaterialSystem({
     a: "Cobre",
-    b: "Celular"
+    b: "Celular",
+    c: 2,
+    d: "Inexistente",
+    e: 1
 })
 
 let ouro = new MaterialSystem({
     a: "Ouro",
-    b: "Conectores"
+    b: "Conectores",
+    c: 3,
+    d: "Existente",
+    e: 2
+
 })
 
 let silicio = new MaterialSystem({
     a: "Silício",
-    b: "chips"
+    b: "chips",
+    c: 0,
+    d: "Inexistente",
+    e: 3
+
 })
 
 let indio = new MaterialSystem({
     a: "Indio",
-    b: "Película"
+    b: "Película",
+    c: 5,
+    d: "Existente",
+    e: 4
+
 })
 
 let estanho = new MaterialSystem({
     a: "Estanho",
-    b: "Soldagem"
+    b: "Soldagem",
+    c: 1,
+    d: "Existente",
+    e: 5
 })
 
 let litio = new MaterialSystem({
     a: "Lítio",
-    b: "Baterias"
+    b: "Baterias",
+    c: 4,
+    d: "Inexistente",
+    e: 6
 })
 
 //Array que lista todos os objetos
-let ID = [
+let elementos = [
     cobre,
     ouro,
     silicio,
@@ -76,34 +134,23 @@ let dispositivo = [
 ];
 
 function pedido() {
-  
+
     valor = Math.floor(Math.random() * 5) + 0
     valorDois = Math.floor(Math.random() * 5) + 0
-    
+
     let order = {
-        material: ID[valor],
+        material: elementos[valor],
         componente: componente[valor],
-        dispositivo: dispositivo[valorDois]
+        dispositivo: dispositivo[valorDois],
+        quantidade: elementos[valor].quantidade
     }
-    alert(order.componente + " " + order.dispositivo)
-    ID[valor].consulta(order.componente + order.dispositivo)
+
+    alert(order.componente + " " + order.dispositivo + " " + order.quantidade)
+    elementos[valor].consulta(order.componente + order.dispositivo + order.quantidade)
 }
+
 pedido()
 
-function dica() {
-    valor = Math.floor(Math.random() * 1) + 1
-    let dica = document.getElementById("dica")
-    
-    switch(valor) {
-    case 1: 
-       alert("sssssssssssss")
-    break
-    
-    case 2: 
-        alert("kkkkkkkkkkkkk")
-    break
-}
-}
 
 
 //ANOTAÇÕES SOBRE O QUE CADA ELEMENTO QUÍMICO PARTICIPA EM DETERMINADA MANUTENÇÃO
