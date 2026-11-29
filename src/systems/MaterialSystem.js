@@ -174,6 +174,22 @@ function pedido() {
             questao: "Com licença, meu celular não está ligando, pode consertá-lo?",
             componente: "Silício",
             device: "chips"
+        },
+        {
+            questao: "Meu celular liga, vibra e recebe notificações, mas a tela permanece completamente preta. O que pode estar acontecendo?",
+            componente: "Índio",
+            device: "Película"
+        },
+
+        {
+            questao: "Percebi que a parte traseira do meu celular está deformada e parece estar sendo pressionada por dentro. O que pode ser?",
+            componente: "Lítio",
+            device: "Baterias"
+        },
+        {
+            questao: "Meu celular demora muito para carregar, mesmo utilizando um carregador original. O que pode estar causando isso?",
+            componente: "Bateria",
+            device: "Cobre (Cu)"
         }
     ];
 

@@ -14,7 +14,7 @@ export class RepairSystem {
 
         //Tipos de reparos
         this.repairtypes = [
-            " insideRepair",
+            "insideRepair",
             "screenRepair",
             "softwareRepair"
         ]
@@ -89,6 +89,28 @@ export class RepairSystem {
         // console.log(damageEffectIdentified)
     }
 
+    //identifica qual alternativa foi escolhida
+    pergunta() {
+
+        let questaoA = document.querySelector("#questaoA")
+        let questaoB = document.querySelector("#questaoB")
+        let questaoC = document.querySelector("#questaoC")
+        let questaoD = document.querySelector("#questaoD")
+
+        questaoA.addEventListener("click", () => {
+            alert("A foi clicada")
+        })
+        questaoB.addEventListener("click", () => {
+            alert("B foi clicada")
+        })
+        questaoC.addEventListener("click", () => {
+            alert("C foi clicada")
+        })
+        questaoD.addEventListener("click", () => {
+            alert("D foi clicada")
+        })
+    }
+
     //faz questões científicas relacionadas ao componente e ao produto
     questionMaker() {
         let scienceQuestion = [
@@ -96,18 +118,34 @@ export class RepairSystem {
 
             "As baterias recarregáveis funcionam por meio de reações eletroquímicas. Qual é o nome do processo responsável pela conversão de energia química em energia elétrica?",
 
-            "Qual elemento é responsável pela reação de semiconutores?"
+            "Qual elemento é responsável pela reação de semiconutores?",
+
+            "Qual elemento químico é utilizado na fabricação de telas sensíveis ao toque por meio do óxido de índio e estanho (ITO)?",
+
+            "Qual metal é utilizado em baterias de íons de lítio, muito comuns em celulares?",
+
+            "Qual metal é bastante utilizado na fabricação de fios e componentes condutores responsáveis pela passagem de corrente elétrica nos celulares?"
         ]
+
+        let valor = Math.floor(Math.random() * 1)
+
+        pergunta(scienceQuestion[valor])
     }
 
-    //respostas do questionmaker
+    //respostas do questionmaker OBS: Falta concluir essa parte
     answers() {
         let scienceAnswer = [
             "Resposta: Índio (In). É utilizado na forma de óxido de índio e estanho (ITO), um material transparente e condutor presente em telas sensíveis ao toque.",
 
             "Resposta: Conversão eletroquímica de energia, por meio de reações de oxidação e redução (redox).",
 
-            "Resposta: Silício (Si). É amplamente utilizado na fabricação de chips e circuitos integrados."
+            "Resposta: Silício (Si). É amplamente utilizado na fabricação de chips e circuitos integrados.",
+
+            "Resposta: Índio (In)",
+
+            "Resposta: Lítio (Li)",
+
+            "Resposta: Cobre (Cu)"
         ]
     }
 
@@ -158,7 +196,9 @@ export class RepairSystem {
                 correct: true,
                 message: "Material correto!",
                 explanation: this.currentRepair.materialQuestion.explanation,
-                material
+                material,
+                status: this.status = "in_progress",
+                step: this.currentStepIndex
             };
         }
 
@@ -169,6 +209,7 @@ export class RepairSystem {
             explanation: this.currentRepair.materialQuestion.explanation,
             selectedMaterial: material
         };
+
     }
 
     // Avança para a próxima etapa
@@ -209,7 +250,8 @@ export class RepairSystem {
             success: true,
             message: "Etapa concluída!",
             nextStep: this.getCurrentStep(),
-            progress: this.getProgress()
+            progress: this.getProgress(),
+            status: this.status = "in_progress"
         };
     }
 
@@ -245,7 +287,7 @@ export class RepairSystem {
             (this.currentStepIndex / this.currentRepair.steps.length) * 100
         );
     }
-    F
+
     // Retorna o resultado do reparo atual
     getResult() {
         if (this.status !== "completed") {
