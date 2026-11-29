@@ -1,6 +1,7 @@
 
 import { repairs } from "../data/repairs.js";
 import { materials } from "../data/materials.js";
+import { MaterialSystem } from "./MaterialSystem.js";
 
 export class RepairSystem {
     constructor() {
@@ -10,7 +11,16 @@ export class RepairSystem {
         this.attempts = 0;
         this.status = "idle";
         this.history = [];
+
+        //Tipos de reparos
+        this.repairtypes = [
+            " insideRepair",
+            "screenRepair",
+            "softwareRepair"
+        ]
+
     }
+
 
     // Inicia um reparo pelo ID
     startRepair(repairId) {
@@ -40,13 +50,65 @@ export class RepairSystem {
             success: true,
             message: "Reparo iniciado!",
             repair: this.currentRepair,
+            repairtypes: this.repairtypes,
             currentStep: this.getCurrentStep()
         };
     }
 
     // Retorna o reparo atual
     getCurrentRepair() {
+        //checa o tipo do reparo
+
+        switch (this.currentRepair.type) {
+            case "insideRepair": alert("necessita fazer um reparo interno")
+                break;
+
+            case "screenRepair": alert("necessita fazer reparo externo")
+                break;
+
+            default: alert("necessita fazer reparo no software")
+        }
+
         return this.currentRepair;
+    }
+
+    //pega o dispositivo danificado e o componente compatível
+    defineDamagedEffect() {
+
+        const damageEffect = new MaterialSystem();
+        damageEffect.checagem(order);
+
+        const device = damageEffect.checagem(order);
+        console.log(device)
+
+        const componente = damageEffect.checagem(order);
+        console.log(componente)
+
+        //tipo do problema identificado
+        // let damageEffectIdentified = Math.floor(Math.random() * 5) + 0
+        // console.log(damageEffectIdentified)
+    }
+
+    //faz questões científicas relacionadas ao componente e ao produto
+    questionMaker() {
+        let scienceQuestion = [
+            "Qual elemento química é responsável pelo funcionamento da tela?",
+
+            "As baterias recarregáveis funcionam por meio de reações eletroquímicas. Qual é o nome do processo responsável pela conversão de energia química em energia elétrica?",
+
+            "Qual elemento é responsável pela reação de semiconutores?"
+        ]
+    }
+
+    //respostas do questionmaker
+    answers() {
+        let scienceAnswer = [
+            "Resposta: Índio (In). É utilizado na forma de óxido de índio e estanho (ITO), um material transparente e condutor presente em telas sensíveis ao toque.",
+
+            "Resposta: Conversão eletroquímica de energia, por meio de reações de oxidação e redução (redox).",
+
+            "Resposta: Silício (Si). É amplamente utilizado na fabricação de chips e circuitos integrados."
+        ]
     }
 
     // Retorna a etapa atual
@@ -183,7 +245,7 @@ export class RepairSystem {
             (this.currentStepIndex / this.currentRepair.steps.length) * 100
         );
     }
-F
+    F
     // Retorna o resultado do reparo atual
     getResult() {
         if (this.status !== "completed") {
@@ -213,4 +275,5 @@ F
             message: "Reparo cancelado."
         };
     }
+
 }

@@ -7,7 +7,7 @@ export class GameManager {
         // Inicializa os sistemas principais
         this.repairSystem = new RepairSystem();
         this.scoringSystem = new ScoringSystem();
-        
+
         this.materialScored = false;
 
         // Informações do serviço atual
@@ -22,10 +22,23 @@ export class GameManager {
         this.repairRecorded = false;
 
         this.status = "idle";
+
+        //estados da partida
+        const GAME_STATES = {
+            WAITING: "waiting",
+            DIAGNOSIS: "diagnosis",
+            MATERIAL: "material",
+            REPAIR: "repair",
+            TESTING: "testing",
+            RECYCLING: "recycling",
+            COMPLETED: "completed"
+        };
     }
 
     // Inicia uma nova sessão de reparo
     startGame(repairId, serviceInfo = {}) {
+
+
         if (this.status === "in_progress") {
             return {
                 success: false,

@@ -1,51 +1,75 @@
-class MaterialSystem {
+
+export class MaterialSystem {
     constructor(dados) {
         this.componente = dados.a;
         this.device = dados.b;
         this.quantidade = dados.c;
         this.situacao = dados.d;
-        this.ID = dados.e
+        this.ID = dados.e;
 
         //device representa o dispositivo que o elemento conserta
     }
 
-    consulta(order) {
+    //consulta(order) {
 
-        if (this.situacao == "Inexistente") {
-            alert("Dispositivo não é comercializado em nossa loja")
-        }
+    // if (this.situacao == "Inexistente") {
+    //     alert("Dispositivo não é comercializado em nossa loja")
+    // }
 
-        else if (this.componente + this.device == order && this.situacao == "Existente" && this.quantidade > 0) {
-            alert("O dispositivo é compatível")
-        }
+    //}
 
-        else if (this.quantidade == 0 && this.componente + this.device !== order) {
-            alert("Não correspondente ao pedido e " + this.device + " em falta")
-        }
-
-        else if (this.quantidade == 0) {
-            alert("Peça " + this.quantidade + " em falta, não é possível fazer o reparo")
-        }
-
-        else {
-            alert("Dispositivo não compatível")
-        }
-
-    }
     //consulta todos os materiais
     consultaEstoque() {
-        ID.forEach((material) => {
+        elementos.forEach((material) => {
             console.log(material.componente);
         });
     }
 
     consultaID(ide) {
-    elementos.forEach((material) => {
-        if (material.ID == ide) {
-            console.log(material.componente);
+        elementos.forEach((material) => {
+            if (material.ID == ide) {
+                console.log(material.componente);
+            }
+        });
+    }
+
+    //checa se tem materiais disponíveis para a manutenção e se o player escolheu o material certo
+    checagem(order) {
+
+        if (
+            this.componente == order.componente &&
+            this.device == order.device &&
+            this.situacao == "Existente" &&
+            this.quantidade > 0
+        ) {
+            alert("O dispositivo é compatível, é possível fazer o reparo!");
+
+            return this.device;
         }
-    });
-}
+
+        else if (
+            this.componente == order.componente &&
+            this.device == order.device &&
+            this.situacao == "Inexistente"
+        ) {
+            alert("Dispositivo não é comercializado em nossa loja");
+            return null;
+        }
+
+        else if (
+            this.componente == order.componente &&
+            this.device == order.device &&
+            this.quantidade == 0
+        ) {
+            alert("Peça " + this.quantidade + " em falta, não é possível fazer o reparo");
+            return null;
+        }
+
+        else {
+            alert("Dispositivo não compatível");
+            return null;
+        }
+    }
 }
 
 
@@ -58,7 +82,7 @@ let cobre = new MaterialSystem({
     c: 2,
     d: "Inexistente",
     e: 1
-})
+});
 
 let ouro = new MaterialSystem({
     a: "Ouro",
@@ -66,8 +90,7 @@ let ouro = new MaterialSystem({
     c: 3,
     d: "Existente",
     e: 2
-
-})
+});
 
 let silicio = new MaterialSystem({
     a: "Silício",
@@ -75,8 +98,7 @@ let silicio = new MaterialSystem({
     c: 0,
     d: "Inexistente",
     e: 3
-
-})
+});
 
 let indio = new MaterialSystem({
     a: "Indio",
@@ -84,8 +106,7 @@ let indio = new MaterialSystem({
     c: 5,
     d: "Existente",
     e: 4
-
-})
+});
 
 let estanho = new MaterialSystem({
     a: "Estanho",
@@ -93,7 +114,7 @@ let estanho = new MaterialSystem({
     c: 1,
     d: "Existente",
     e: 5
-})
+});
 
 let litio = new MaterialSystem({
     a: "Lítio",
@@ -101,18 +122,19 @@ let litio = new MaterialSystem({
     c: 4,
     d: "Inexistente",
     e: 6
-})
+});
+
 
 //Array que lista todos os objetos
-let elementos = [
+export let elementos = [
     cobre,
     ouro,
     silicio,
     indio,
     estanho,
     litio
+];
 
-]
 //Todos os componentes que tem no jogo
 let componente = [
     "Cobre",
@@ -135,39 +157,81 @@ let dispositivo = [
 
 function pedido() {
 
-    valor = Math.floor(Math.random() * 5) + 0
-    valorDois = Math.floor(Math.random() * 5) + 0
+    let valor = Math.floor(Math.random() * 3);
 
-    let order = {
-        material: elementos[valor],
-        componente: componente[valor],
-        dispositivo: dispositivo[valorDois],
-        quantidade: elementos[valor].quantidade
-    }
+    let questions = [
+        {
+            questao: "Pode me ajudar? Meu celular trincou a tela",
+            componente: "Indio",
+            device: "Película"
+        },
+        {
+            questao: "Meu celular está descarregando muito rápido, o que pode ser?",
+            componente: "Lítio",
+            device: "Baterias"
+        },
+        {
+            questao: "Com licença, meu celular não está ligando, pode consertá-lo?",
+            componente: "Silício",
+            device: "chips"
+        }
+    ];
 
-    alert(order.componente + " " + order.dispositivo + " " + order.quantidade)
-    elementos[valor].consulta(order.componente + order.dispositivo + order.quantidade)
+    let order = questions[valor];
+
+    alert(order.questao);
+
+    return order;
 }
 
-pedido()
+const order = pedido();
 
+const material = elementos.find(item =>
+    item.componente == order.componente &&
+    item.device == order.device
+);
+
+if (material) {
+    const device = material.checagem(order);
+
+    console.log(device);
+}
+
+
+// function pedido() {
+
+//     valor = Math.floor(Math.random() * 5) + 0
+//     valorDois = Math.floor(Math.random() * 5) + 0
+
+//     let order = {
+//         material: elementos[valor],
+//         componente: componente[valor],
+//         dispositivo: dispositivo[valorDois],
+//         quantidade: elementos[valor].quantidade
+//     }
+
+//     alert(order.componente + " " + order.dispositivo + " " + order.quantidade)
+//     elementos[valor].consulta(order.componente + order.dispositivo + order.quantidade)
+// }
+
+// pedido()
 
 
 //ANOTAÇÕES SOBRE O QUE CADA ELEMENTO QUÍMICO PARTICIPA EM DETERMINADA MANUTENÇÃO
 
-// Elemento químico	Propriedade	Aplicação no celular
-//- Cobre (Cu)	Alta condutividade elétrica	Contatos e circuitos elétricos.
-//- Ouro (Au)	Alta condutividade e resistência à corrosão	Conectores e contatos eletrônicos.
-//- Silício (Si)	Propriedades semicondutoras	Processadores e chips.
-//- Índio (In)	Forma compostos transparentes e condutores	Telas sensíveis ao toque (ITO).
-//-Estanho (Sn)	Baixo ponto de fusão em ligas de solda	Soldagem de componentes eletrônicos.
-//- Lítio (Li)	Alta capacidade eletroquímica	Baterias recarregáveis.
-// Cobalto (Co)	Estabilidade eletroquímica em determinados compostos	Baterias de íons de lítio.
-// Níquel (Ni)	Participa de reações eletroquímicas	Baterias recarregáveis.
-// Alumínio (Al)	Baixa densidade e boa resistência à corrosão	Estrutura e componentes internos.
-// Neodímio (Nd)	Forte propriedade magnética em ligas	Alto-falantes e motores de vibração.
-// Tântalo (Ta)	Forma óxidos com propriedades dielétricas	Capacitores eletrônicos.
-// Prata (Ag)	Excelente condutividade elétrica	Materiais e contatos condutores.
+// Elemento químico    Propriedade    Aplicação no celular
+//- Cobre (Cu)    Alta condutividade elétrica    Contatos e circuitos elétricos.
+//- Ouro (Au)    Alta condutividade e resistência à corrosão    Conectores e contatos eletrônicos.
+//- Silício (Si)    Propriedades semicondutoras    Processadores e chips.
+//- Índio (In)    Forma compostos transparentes e condutores    Telas sensíveis ao toque (ITO).
+//-Estanho (Sn)    Baixo ponto de fusão em ligas de solda    Soldagem de componentes eletrônicos.
+//- Lítio (Li)    Alta capacidade eletroquímica    Baterias recarregáveis.
+// Cobalto (Co)    Estabilidade eletroquímica em determinados compostos    Baterias de íons de lítio.
+// Níquel (Ni)    Participa de reações eletroquímicas    Baterias recarregáveis.
+// Alumínio (Al)    Baixa densidade e boa resistência à corrosão    Estrutura e componentes internos.
+// Neodímio (Nd)    Forte propriedade magnética em ligas    Alto-falantes e motores de vibração.
+// Tântalo (Ta)    Forma óxidos com propriedades dielétricas    Capacitores eletrônicos.
+// Prata (Ag)    Excelente condutividade elétrica    Materiais e contatos condutores.
 
 // Exemplos específicos de manutenção
 // - Troca de tela: o vidro temperado utiliza materiais à base de sílica, enquanto o ITO utiliza índio e estanho.
