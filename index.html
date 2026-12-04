@@ -1,138 +1,19 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jonas-Workshop</title>
-
-    <!-- importações -->
-    <!-- BS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- FONT AWESOME -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-    <script src="src/systems/MaterialSystem.js"></script>
-    <script src="src/systems/RepairSystem.js"></script>
+    <title>Jonas' Workshop</title>
 </head>
 
-<body class="cortina">
+<body>
 
-    <style>
-        button {
-            background: none;
-            border: none;
-        }
+    <div id="game"></div>
 
-        i {
-            font-size: 50px;
-        }
-
-        .pergunta {
-            background-color: rgb(255, 255, 255);
-            height: 80px;
-            width: 520px;
-            box-shadow: 0 0 20px 0 black;
-            transition: all ease 2s;
-
-        }
-
-        .pergunta:hover{
-            background-color: rgba(184, 182, 182, 0.795);
-            box-shadow: 0 0 20px 0 rgba(255, 52, 1, 0.774);
-        }
-
-        .cortina{
-            background-color: rgba(0, 0, 0, 0.5);
-        }
-    </style>
-
-
-    <!-- botão de dica -->
-    <div class="d-flex justify-content-center align-items-center">
-
-        <button onclick="dica()">
-            <i class="fa-regular fa-circle-question"></i>
-        </button>
-
-    </div>
-
-    <!-- Div das perguntas -->
-    <div class="d-flex justify-content-center gap-4">
-        <!-- Duas questões -->
-        <div class="d-flex flex-column align-items-center gap-3">
-            <div id="questaoA" class="rounded-5 pergunta">  
-                    <article class="d-flex align-items-center gap-2">
-                        <i class="fa-solid fa-a p-2"></i>
-                        <p id="alternativaA"></p>
-                    </article>
-            </div>
-
-            <div id="questaoB" class="rounded-5 pergunta">
-                <article class="p-2">     
-                    <i class="fa-solid fa-b p-2"></i>   
-                    <p id="alternativaB"></p>
-                </article>
-            </div>
-        </div>
-        <!-- Duas questões -->
-        <div class="d-flex flex-column align-items-center gap-3">
-            <div id="questaoC" class="rounded-5 pergunta">
-                <article class="p-2">
-                    <i class="fa-solid fa-c p-2"></i>
-                    <p id="alternativaC"></p>
-                </article>
-            </div>
-
-            <div id="questaoD" class="rounded-5 pergunta">
-                <article class="p-2">
-                    <i class="fa-solid fa-d p-2"></i>
-                    <p id="alternativaD"></p>
-                </article>
-            </div>
-        </div>
-
-    </div>
+    <script type="module" src="/src/main.js"></script>
 
 </body>
-
-<script>
-    function dica() {
-        valor = Math.floor(Math.random() * 1) + 1
-        let dica = document.getElementById("dica")
-
-        switch (valor) {
-            case 1:
-                alert("sssssssssssss")
-                break
-
-            case 2:
-                alert("kkkkkkkkkkkkk")
-                break
-        }
-    }
-
-    
-    let scienceQuestion = [
-        "Qual elemento química é responsável pelo funcionamento da tela?",
-        
-        "As baterias recarregáveis funcionam por meio de reações eletroquímicas. Qual é o nome do processo responsável pela conversão de energia química em energia elétrica?",
-
-        "Qual elemento é responsável pela reação de semiconutores?",
-
-        ""
-    ]
-    
-    let alternativaA = document.getElementById("alternativaA")
-    let valor = Math.floor(Math.random() * scienceQuestion.length)
-
-    let random = scienceQuestion[valor]
-
-    alternativaA.textContent = random
-
-
-</script>
 
 </html>
